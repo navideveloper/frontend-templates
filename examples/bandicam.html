@@ -250,7 +250,7 @@
             <div class="placeholder-icon">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             </div>
-            <span>Yozishni boshlash uchun "Yozishni boshlash" tugmasini bosing</span>
+            <span id="placeholderText">Yozishni boshlash uchun "Yozishni boshlash" tugmasini bosing</span>
           </div>
           <video id="preview" autoplay muted playsinline></video>
         </div>
@@ -264,20 +264,20 @@
               <label>Sifat / Hajm</label>
               <div class="custom-select-wrapper" id="qualitySelectWrapper">
                 <button type="button" class="select-trigger">
-                  <span class="selected-value">Yuqori (2.5 Mbps)</span>
+                  <span class="selected-value">Optimal (4 Mbps)</span>
                   <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
                 <ul class="select-options">
-                  <li class="option-item selected" data-value="2500000">
-                    <span>Yuqori (2.5 Mbps)</span>
+                  <li class="option-item selected" data-value="4000000">
+                    <span>Optimal (4 Mbps)</span>
                     <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>
                   </li>
-                  <li class="option-item" data-value="1500000">
-                    <span>Ultra kichik (1.5 Mbps)</span>
+                  <li class="option-item" data-value="2000000">
+                    <span>Kichik hajm (2 Mbps)</span>
                     <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>
                   </li>
-                  <li class="option-item" data-value="5000000">
-                    <span>Maksimal (5.0 Mbps)</span>
+                  <li class="option-item" data-value="8000000">
+                    <span>Maksimal (8 Mbps)</span>
                     <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>
                   </li>
                 </ul>
@@ -357,7 +357,7 @@
 
 <script>
   // Selected values state
-  let selectedQuality = 2500000;
+  let selectedQuality = 4000000;
   let selectedFps = 30;
   let selectedAudio = 'system';
 
@@ -408,15 +408,24 @@
   const stopBtn = document.getElementById('stopBtn');
   const preview = document.getElementById('preview');
   const placeholder = document.getElementById('placeholder');
+  const placeholderText = document.getElementById('placeholderText');
+  const defaultPlaceholderText = placeholderText.textContent;
   const statusDot = document.getElementById('statusDot');
   const timerText = document.getElementById('timerText');
 
+  // MP4 (H.264) first — Chrome/Edge 126+ and Safari; WebM only as a fallback (Firefox)
   function getSupportedMimeType() {
     const types = [
+      'video/mp4;codecs=avc1.640033,mp4a.40.2', // H.264 High + AAC
+      'video/mp4;codecs=avc1.640033,opus',
+      'video/mp4;codecs=avc1.4D0033,mp4a.40.2', // H.264 Main + AAC
+      'video/mp4;codecs=avc1,mp4a.40.2',
+      'video/mp4;codecs=avc1,opus',
+      'video/mp4;codecs=avc1',
+      'video/mp4',
       'video/webm;codecs=vp9,opus',
       'video/webm;codecs=vp8,opus',
-      'video/webm',
-      'video/mp4'
+      'video/webm'
     ];
     for (const type of types) {
       if (MediaRecorder.isTypeSupported(type)) return type;
@@ -428,9 +437,17 @@
     try {
       // Prompt user to select entire screen or window
       const displayStream = await navigator.mediaDevices.getDisplayMedia({
-        video: { frameRate: { ideal: selectedFps, max: selectedFps } },
+        video: {
+          width: { ideal: 1920, max: 1920 },
+          height: { ideal: 1080, max: 1080 },
+          frameRate: { ideal: selectedFps, max: selectedFps }
+        },
+        selfBrowserSurface: 'exclude',
         audio: selectedAudio === 'system' || selectedAudio === 'both'
       });
+
+      // Keep text sharp; the encoder spends bits on detail instead of motion
+      displayStream.getVideoTracks()[0].contentHint = 'detail';
 
       let finalTracks = [...displayStream.getVideoTracks()];
 
@@ -457,15 +474,31 @@
       }
 
       stream = new MediaStream(finalTracks);
-      preview.srcObject = stream;
-      placeholder.style.display = 'none';
+      // A live preview of the whole screen gets captured too and repeats itself
+      // (cursor on cursor, mirror tunnel), so only show it for a separate window
+      const surface = displayStream.getVideoTracks()[0].getSettings().displaySurface;
+      if (surface === 'monitor' || surface === 'browser') {
+        preview.srcObject = null;
+        placeholderText.textContent = "Yozilmoqda... (ko'zgu effekti bo'lmasligi uchun jonli ko'rinish o'chirilgan)";
+        placeholder.style.display = '';
+      } else {
+        preview.srcObject = stream;
+        placeholder.style.display = 'none';
+      }
 
       const mimeType = getSupportedMimeType();
+      if (!mimeType.includes('mp4')) {
+        alert("Bu brauzer MP4 yozishni qo'llab-quvvatlamaydi, video WebM formatda saqlanadi. MP4 uchun Chrome yoki Edge'ning so'nggi versiyasidan foydalaning.");
+      }
       recordedChunks = [];
 
+      // Variable bitrate: static screen frames take almost no space,
+      // bits are spent only when the picture actually changes
       mediaRecorder = new MediaRecorder(stream, {
         mimeType: mimeType,
-        videoBitsPerSecond: selectedQuality
+        videoBitsPerSecond: selectedQuality,
+        audioBitsPerSecond: 128000,
+        videoBitrateMode: 'variable'
       });
 
       mediaRecorder.ondataavailable = (e) => {
@@ -499,6 +532,9 @@
     if (stream) {
       stream.getTracks().forEach(track => track.stop());
     }
+    preview.srcObject = null;
+    placeholderText.textContent = defaultPlaceholderText;
+    placeholder.style.display = '';
     stopTimer();
     statusDot.classList.remove('recording');
     startBtn.disabled = false;

@@ -2,6 +2,8 @@
 
 Ushbu loyiha **HTML5, CSS3 va Vanilla JavaScript** yordamida yaratilgan zamonaviy, responsiv va interaktiv kalkulyator dasturidir. Loyiha veb-dasturlash fanidan barcha texnik va dizayn talablariga to‘liq mos keladigan tarzda ishlab chiqilgan.
 
+GITHUB HAVOLA: https://github.com/navideveloper/frontend-templates/tree/main/examples/sharobidinov_qudratillo_mavzu14
+
 ## 👤 Muallif haqida
 * **F.I.Sh.:** Sharobidinov Qudratillo
 * **Yo‘nalish:** Axborot Xavfsizligi

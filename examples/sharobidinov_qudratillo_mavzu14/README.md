@@ -33,7 +33,7 @@ sharobidinov_qudratillo_mavzu14/
 
 1. **Repozitoriyni yuklab olish (klonlash):**
    ```bash
-   git clone --filter=blob:none --no-checkout [https://github.com/](https://github.com/)navideveloper/front-templates.git
+   git clone --filter=blob:none --no-checkout https://github.com/navideveloper/front-templates.git
    cd front-templates
    git sparse-checkout init --cone
    git sparse-checkout set examples/sharobidinov_qudratillo_mavzu14

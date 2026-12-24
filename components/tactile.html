@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tactile UI — Dizayn Galereya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --card-bg: #ffffff;
+      --card-border: #e5e7eb;
+      --text-1: #1d1d1f;
+      --text-2: #86868b;
+      --shadow-md: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.05);
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .gallery-container {
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+    }
+
+    /* White card surface */
+    .grid-group {
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .group-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-2);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Cloudflare-style glossy/beveled buttons */
+    .cf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      border-radius: 9999px;
+      padding: 9px 20px;
+      cursor: pointer;
+      user-select: none;
+      transition: filter 0.12s ease, transform 0.08s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+
+    .cf-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .cf-btn-primary {
+      color: #ffffff;
+      background: linear-gradient(180deg, #3385ff 0%, #0d6efd 50%, #005ce6 100%);
+      border: 1px solid #0047b3;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.15),
+        0 1px 2px rgba(0, 50, 150, 0.2);
+    }
+    .cf-btn-primary:hover:not(:disabled) { filter: brightness(1.05); }
+    .cf-btn-primary:active:not(:disabled) {
+      filter: brightness(0.96);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .cf-btn-secondary {
+      color: #1f2937;
+      background: linear-gradient(180deg, #ffffff 0%, #f3f4f6 100%);
+      border: 1px solid #d1d5db;
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        inset 0 -1px 0 rgba(0, 0, 0, 0.04),
+        0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+    .cf-btn-secondary:hover:not(:disabled) {
+      background: linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+      border-color: #c2d4f8;
+      color: #0052cc;
+    }
+    .cf-btn-secondary:active:not(:disabled) {
+      background: #e5eefc;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+
+    .cf-btn-success {
+      color: #ffffff;
+      background: linear-gradient(180deg, #34d399 0%, #16a34a 52%, #15803d 100%);
+      border: 1px solid #166534;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.15),
+        0 1px 2px rgba(21, 128, 61, 0.22);
+    }
+    .cf-btn-success:hover:not(:disabled) { filter: brightness(1.05); }
+    .cf-btn-success:active:not(:disabled) {
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .cf-btn-danger {
+      color: #ffffff;
+      background: linear-gradient(180deg, #ef4444 0%, #dc2626 52%, #b91c1c 100%);
+      border: 1px solid #991b1b;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.15),
+        0 1px 2px rgba(185, 28, 28, 0.22);
+    }
+    .cf-btn-danger:hover:not(:disabled) { filter: brightness(1.05); }
+    .cf-btn-danger:active:not(:disabled) {
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Split Buttons */
+    .cf-split-wrapper {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .cf-split-btn {
+      display: inline-flex;
+      align-items: stretch;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #3385ff 0%, #0d6efd 50%, #005ce6 100%);
+      border: 1px solid #0047b3;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.15),
+        0 1px 2px rgba(0, 50, 150, 0.2);
+      transition: filter 0.12s ease;
+    }
+    .cf-split-btn:hover { filter: brightness(1.05); }
+    .cf-split-btn button {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: background-color 0.12s ease;
+    }
+    .cf-split-btn button:hover { background-color: rgba(255, 255, 255, 0.08); }
+    .cf-split-btn button:active {
+      background-color: rgba(0, 0, 0, 0.12);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18);
+    }
+    .cf-split-btn .cf-main-btn {
+      padding: 9px 18px 9px 22px;
+      border-right: 1px solid rgba(0, 52, 148, 0.65);
+      box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.22);
+    }
+    .cf-split-btn .cf-arrow-btn {
+      padding: 9px 14px 9px 12px;
+    }
+
+    .cf-split-btn-white {
+      display: inline-flex;
+      align-items: stretch;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, #f3f4f6 100%);
+      border: 1px solid #d1d5db;
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        inset 0 -1px 0 rgba(0, 0, 0, 0.04),
+        0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+    .cf-split-btn-white button {
+      background: transparent;
+      border: none;
+      color: #1f2937;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .cf-split-btn-white button:hover {
+      background: linear-gradient(180deg, #f3f7ff 0%, #e8f0fe 100%);
+      color: #0052cc;
+    }
+    .cf-split-btn-white button:active {
+      background: #dbe8fd;
+      box-shadow: inset 0 1px 2px rgba(0, 50, 150, 0.12);
+    }
+    .cf-split-btn-white .cf-main-btn {
+      padding: 9px 18px 9px 22px;
+      border-right: 1px solid #e5e7eb;
+    }
+    .cf-split-btn-white .cf-arrow-btn {
+      padding: 9px 14px 9px 12px;
+    }
+
+    .cf-arrow-btn svg {
+      transition: transform 0.2s ease;
+    }
+    .cf-split-wrapper.open .cf-arrow-btn svg {
+      transform: rotate(180deg);
+    }
+
+    /* White Glossy Dropdown Menu */
+    .cf-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 215px;
+      border-radius: 14px;
+      padding: 5px;
+      background: linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
+      border: 1px solid #d1d5db;
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        inset 0 -1px 0 rgba(0, 0, 0, 0.04),
+        0 10px 24px rgba(15, 23, 42, 0.1),
+        0 2px 6px rgba(15, 23, 42, 0.05);
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 100;
+    }
+    .cf-split-wrapper.open .cf-menu {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .cf-menu button {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #1f2937;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, color 0.12s ease;
+    }
+    .cf-menu button + button {
+      margin-top: 2px;
+    }
+    .cf-menu button:hover {
+      background: linear-gradient(180deg, #f3f7ff 0%, #e8f0fe 100%);
+      border-color: #c7d9fc;
+      color: #0052cc;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .cf-menu button:active {
+      background: #dbe8fd;
+      box-shadow: inset 0 1px 2px rgba(0, 50, 150, 0.12);
+    }
+    .cf-menu-divider {
+      height: 1px;
+      margin: 5px 6px;
+      background: #e5e7eb;
+      box-shadow: 0 1px 0 #ffffff;
+    }
+
+    /* Icon Buttons (48x48, 14px radius) */
+    .cf-icon-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: filter 0.12s ease, transform 0.08s ease, box-shadow 0.12s ease;
+    }
+    .cf-icon-btn:active {
+      transform: translateY(1px);
+    }
+    .spinning svg {
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Checkboxes & Toggle Switches */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 420px) {
+      .controls-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-1);
+    }
+
+    .switch-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-1);
+    }
+
+    .cf-check {
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      border-radius: 6px;
+      cursor: pointer;
+      background: linear-gradient(180deg, #ffffff 0%, #f3f4f6 100%);
+      border: 1px solid #cbd5e1;
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        inset 0 -1px 0 rgba(0, 0, 0, 0.04),
+        0 1px 2px rgba(15, 23, 42, 0.06);
+      display: inline-grid;
+      place-content: center;
+      transition: all 0.14s ease;
+      flex-shrink: 0;
+    }
+
+    .cf-check:checked {
+      background: linear-gradient(180deg, #3385ff 0%, #0d6efd 50%, #005ce6 100%);
+      border-color: #0047b3;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 1px 2px rgba(0, 50, 150, 0.22);
+    }
+
+    .cf-check:checked::before {
+      content: "";
+      width: 10px;
+      height: 5.5px;
+      border-left: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      transform: rotate(-45deg) translate(0.5px, -0.5px);
+    }
+
+    .cf-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #e2e8f0 0%, #f1f5f9 100%);
+      border: 1px solid #cbd5e1;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.14);
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .cf-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.22);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cf-switch.active {
+      background: linear-gradient(180deg, #3385ff 0%, #0d6efd 50%, #005ce6 100%);
+      border-color: #0047b3;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+
+    .cf-switch.active::after {
+      transform: translateX(20px);
+    }
+
+    /* Search & Select: a calm, minimal row with one glossy "key" */
+    .fields-card {
+      --blue-key: linear-gradient(180deg, #3385ff 0%, #0d6efd 50%, #005ce6 100%);
+      --white-key: linear-gradient(180deg, #ffffff 0%, #f3f4f6 100%);
+      --white-key-shadow:
+        inset 0 1px 0 #ffffff,
+        inset 0 -1px 0 rgba(0, 0, 0, 0.04),
+        0 1px 2px rgba(15, 23, 42, 0.08);
+      --blue-key-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.15),
+        0 1px 2px rgba(0, 50, 150, 0.2),
+        0 4px 10px rgba(13, 110, 253, 0.24);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --glide: cubic-bezier(0.22, 1, 0.36, 1);
+      grid-column: 1 / -1;
+    }
+
+    .fields-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 14px;
+    }
+    .fields-grid .search { grid-column: 1 / -1; }
+    @media (max-width: 700px) {
+      .fields-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .search,
+    .cf-select-trigger {
+      width: 100%;
+      min-height: 54px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid #dfe3e8;
+      border-radius: 17px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: #1f2937;
+      text-align: left;
+      outline: none;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.16s ease;
+    }
+    .search { cursor: text; }
+    .cf-select-trigger {
+      padding-left: 18px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .cf-select-trigger:active { transform: scale(0.988); }
+
+    .search:hover,
+    .cf-select-trigger:hover {
+      border-color: #c2d4f8;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .search:focus-within,
+    .cf-select-trigger:focus-visible,
+    .cf-select.open .cf-select-trigger {
+      border-color: #7fb0ff;
+      box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1), 0 6px 18px rgba(13, 110, 253, 0.09);
+    }
+
+    /* The key: always white in search, primary blue when a select is open */
+    .key {
+      position: relative;
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #d1d5db;
+      border-radius: 11px;
+      color: #374151;
+      background: var(--white-key);
+      box-shadow: var(--white-key-shadow);
+      transition: color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .key::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      border: 1px solid #0047b3;
+      background: var(--blue-key);
+      box-shadow: var(--blue-key-shadow);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .key svg {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.36s var(--spring);
+    }
+    .cf-select.open .key { color: #ffffff; }
+    .cf-select.open .key::before { opacity: 1; }
+    .cf-select.open .key svg { transform: rotate(180deg); }
+
+    .search-input {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 1;
+      min-width: 0;
+      height: 36px;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: #111827;
+      caret-color: #0d6efd;
+    }
+    .search-input::placeholder {
+      color: #6b7280;
+      font-weight: 400;
+      opacity: 1;
+    }
+    .search-input::-webkit-search-cancel-button { display: none; }
+
+    .search-clear {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      margin-right: 4px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #d1d5db;
+      border-radius: 9999px;
+      color: #4b5563;
+      background: var(--white-key);
+      box-shadow: var(--white-key-shadow);
+      cursor: pointer;
+      transition: opacity 0.18s ease, transform 0.28s var(--spring), color 0.15s ease, visibility 0s;
+    }
+    .search-clear:hover { color: #0052cc; }
+    .search-clear:focus-visible { outline: 2px solid #0d6efd; outline-offset: 2px; }
+    .search-input:placeholder-shown + .search-clear {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.6);
+    }
+
+    /* Select */
+    .cf-select { position: relative; }
+
+    .cf-select-label {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .cf-select-value {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 5px;
+      color: #0052cc;
+    }
+    .cf-select-empty {
+      color: #6b7280;
+      font-weight: 400;
+    }
+
+    .cf-chip {
+      padding: 0 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 9999px;
+      font-size: 13px;
+      line-height: 24px;
+      white-space: nowrap;
+      color: #1f2937;
+      background: var(--white-key);
+      box-shadow: var(--white-key-shadow);
+    }
+    .cf-chip.is-new { animation: chip-in 0.32s var(--spring); }
+    @keyframes chip-in {
+      from { opacity: 0; transform: scale(0.7); }
+    }
+
+    .cf-select-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 7px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid #dfe3e8;
+      box-shadow:
+        0 2px 6px rgba(15, 23, 42, 0.05),
+        0 18px 44px rgba(15, 23, 42, 0.15);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-12px) scale(0.96);
+      transform-origin: top center;
+      transition: opacity 0.18s ease, transform 0.24s ease, visibility 0s 0.24s;
+    }
+    .cf-select.up .cf-select-menu {
+      top: auto;
+      bottom: calc(100% + 8px);
+      transform: translateY(12px) scale(0.96);
+      transform-origin: bottom center;
+    }
+    .cf-select.open .cf-select-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none;
+      /* visible at once, so keyboard focus can move into the menu */
+      transition: opacity 0.18s ease, transform 0.36s var(--spring), visibility 0s;
+    }
+
+    .cf-select-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      padding-bottom: 7px;
+    }
+    .cf-select-actions .cf-btn {
+      height: 38px;
+      padding: 0 8px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .cf-option {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 11px 0 12px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: #1f2937;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .cf-option:hover {
+      color: #0052cc;
+      background-color: #f1f6ff;
+    }
+    .cf-option:active { background-color: #e2ecfe; }
+    .cf-option[aria-selected="true"] { color: #0052cc; }
+    .cf-option:focus-visible,
+    .cf-select-actions .cf-btn:focus-visible {
+      outline: 2px solid #0d6efd;
+      outline-offset: 1px;
+    }
+    .cf-select.open .cf-option {
+      animation: option-in 0.36s var(--glide) backwards;
+      animation-delay: calc(var(--i) * 30ms);
+    }
+    @keyframes option-in {
+      from { opacity: 0; transform: translateY(-8px); }
+    }
+
+    /* Option mark: a small version of the same key */
+    .mark {
+      position: relative;
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 9999px;
+    }
+    [data-multiple] .mark {
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: var(--white-key);
+      box-shadow: var(--white-key-shadow);
+    }
+    .mark::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 1px solid #0047b3;
+      background: var(--blue-key);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 1px 2px rgba(0, 50, 150, 0.22);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.16s ease, transform 0.3s var(--spring);
+    }
+    [data-multiple] .mark::before { inset: -1px; }
+    .mark svg {
+      position: relative;
+      width: 11px;
+      height: 8px;
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      overflow: visible;
+      stroke-dasharray: 20;
+      stroke-dashoffset: 20;
+      transition: stroke-dashoffset 0.24s ease;
+    }
+    .cf-option[aria-selected="true"] .mark::before {
+      opacity: 1;
+      transform: none;
+    }
+    .cf-option[aria-selected="true"] .mark svg { stroke-dashoffset: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fields-card *, .fields-card *::before { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="gallery-container">
+
+    <!-- Buttons -->
+    <section class="grid-group">
+      <div class="group-label">Tugmalar</div>
+      <div class="row">
+        <button class="cf-btn cf-btn-primary">Primary</button>
+        <button class="cf-btn cf-btn-secondary">Secondary</button>
+        <button class="cf-btn cf-btn-success">Success</button>
+        <button class="cf-btn cf-btn-danger">Danger</button>
+      </div>
+    </section>
+
+    <!-- Split Buttons -->
+    <section class="grid-group">
+      <div class="group-label">Split tugmalar</div>
+      <div class="row">
+        <!-- Deploy Split Button -->
+        <div class="cf-split-wrapper" id="cfWrapperPrimary">
+          <div class="cf-split-btn">
+            <button class="cf-main-btn" id="cfDeployBtn">Deploy</button>
+            <button class="cf-arrow-btn" id="cfArrowBtn" aria-label="Deploy parametrlari">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+          </div>
+          <div class="cf-menu" id="cfMenuPrimary">
+            <button data-label="Deploy">Deploy to Production</button>
+            <button data-label="Preview">Save as Preview</button>
+            <div class="cf-menu-divider"></div>
+            <button data-label="Rollback">Rollback</button>
+          </div>
+        </div>
+
+        <!-- Export JSON Split Button -->
+        <div class="cf-split-wrapper" id="cfWrapperSecondary">
+          <div class="cf-split-btn-white">
+            <button class="cf-main-btn" id="cfExportBtn">Export JSON</button>
+            <button class="cf-arrow-btn" id="cfArrowBtn2" aria-label="Eksport parametrlari">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+          </div>
+          <div class="cf-menu" id="cfMenuSecondary">
+            <button data-label="Export JSON">Export JSON</button>
+            <button data-label="Export CSV">Export CSV</button>
+            <div class="cf-menu-divider"></div>
+            <button data-action="copy" data-label="Copy Raw">Copy Raw</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Icon Buttons -->
+    <section class="grid-group">
+      <div class="group-label">Ikonka tugmalar</div>
+      <div class="row">
+        <!-- Refresh -->
+        <button class="cf-icon-btn cf-btn-primary" id="cfRefreshBtn" aria-label="Yangilash">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/>
+            <path d="M21 3v5h-5"/>
+          </svg>
+        </button>
+
+        <!-- Copy -->
+        <button class="cf-icon-btn cf-btn-secondary" id="cfCopyIconBtn" aria-label="Nusxalash">
+          <svg id="copySvg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+        </button>
+
+        <!-- Download -->
+        <button class="cf-icon-btn cf-btn-secondary" aria-label="Yuklab olish">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </button>
+
+        <!-- Settings -->
+        <button class="cf-icon-btn cf-btn-secondary" aria-label="Sozlamalar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"/>
+            <line x1="4" y1="10" x2="4" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12" y2="3"/>
+            <line x1="20" y1="21" x2="20" y2="16"/>
+            <line x1="20" y1="12" x2="20" y2="3"/>
+            <line x1="1" y1="14" x2="7" y2="14"/>
+            <line x1="9" y1="8" x2="15" y2="8"/>
+            <line x1="17" y1="16" x2="23" y2="16"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Checkbox & Switch -->
+    <section class="grid-group">
+      <div class="group-label">Checkbox va Switch</div>
+      <div class="controls-grid">
+        <div class="control-col">
+          <label class="control-item">
+            <input type="checkbox" class="cf-check" checked />
+            <span>Auto Deploy</span>
+          </label>
+          <label class="control-item">
+            <input type="checkbox" class="cf-check" />
+            <span>Purge Cache</span>
+          </label>
+          <label class="control-item">
+            <input type="checkbox" class="cf-check" />
+            <span>Minify Assets</span>
+          </label>
+        </div>
+
+        <div class="control-col">
+          <label class="switch-item">
+            <span>SSL / TLS</span>
+            <button type="button" class="cf-switch active" role="switch" aria-checked="true"></button>
+          </label>
+          <label class="switch-item">
+            <span>Bot Fight</span>
+            <button type="button" class="cf-switch" role="switch" aria-checked="false"></button>
+          </label>
+          <label class="switch-item">
+            <span>Dev Mode</span>
+            <button type="button" class="cf-switch" role="switch" aria-checked="false"></button>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Select -->
+    <section class="grid-group fields-card">
+      <div class="group-label">Qidiruv va Select</div>
+      <div class="fields-grid">
+        <label class="search">
+          <span class="key" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
+          <input type="search" id="cfSearchInput" class="search-input" aria-label="Qidiruv" placeholder="Domen yoki kalit so'z..." autocomplete="off" />
+          <button type="button" class="search-clear" id="cfSearchClear" aria-label="Qidiruvni tozalash">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </label>
+
+        <div class="cf-select" id="cfSelectSingle">
+          <button type="button" class="cf-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="cfSelectSingleLabel cfSelectSingleValue">
+            <span class="cf-select-label" id="cfSelectSingleLabel">Ovoz turi</span>
+            <span class="cf-select-value" id="cfSelectSingleValue"></span>
+            <span class="key" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="cf-select-menu">
+                <div role="listbox" aria-labelledby="cfSelectSingleLabel">
+                  <button type="button" class="cf-option" role="option" aria-selected="true" data-value="Marimba" style="--i: 0">
+                    <span>Marimba</span>
+                    <span class="mark" aria-hidden="true"><svg viewBox="0 0 14 10"><polyline points="1 5 5 9 13 1"/></svg></span>
+                  </button>
+                  <button type="button" class="cf-option" role="option" aria-selected="false" data-value="Radial" style="--i: 1">
+                    <span>Radial</span>
+                    <span class="mark" aria-hidden="true"><svg viewBox="0 0 14 10"><polyline points="1 5 5 9 13 1"/></svg></span>
+                  </button>
+                  <button type="button" class="cf-option" role="option" aria-selected="false" data-value="Chime" style="--i: 2">
+                    <span>Chime</span>
+                    <span class="mark" aria-hidden="true"><svg viewBox="0 0 14 10"><polyline points="1 5 5 9 13 1"/></svg></span>
+                  </button>
+                </div>
+          </div>
+        </div>
+
+        <div class="cf-select" id="cfSelectMulti" data-multiple>
+          <button type="button" class="cf-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="cfSelectMultiLabel cfSelectMultiValue">
+            <span class="cf-select-label" id="cfSelectMultiLabel">Teglar</span>
+            <span class="cf-select-value" id="cfSelectMultiValue"></span>
+            <span class="key" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="cf-select-menu">
+                <div class="cf-select-actions">
+                  <button type="button" class="cf-btn cf-btn-primary" data-all="true" aria-label="Hammasini tanlash">HAMMASI</button>
+                  <button type="button" class="cf-btn cf-btn-danger" data-all="false" aria-label="Hammasini tozalash">TOZALASH</button>
+                </div>
+                <div role="listbox" aria-labelledby="cfSelectMultiLabel" aria-multiselectable="true">
+                  <button type="button" class="cf-option" role="option" aria-selected="true" data-value="Design" style="--i: 0">
+                    <span>Design</span>
+                    <span class="mark" aria-hidden="true"><svg viewBox="0 0 14 10"><polyline points="1 5 5 9 13 1"/></svg></span>
+                  </button>
+                  <button type="button" class="cf-option" role="option" aria-selected="true" data-value="Code" style="--i: 1">
+                    <span>Code</span>
+                    <span class="mark" aria-hidden="true"><svg viewBox="0 0 14 10"><polyline points="1 5 5 9 13 1"/></svg></span>
+                  </button>
+                  <button type="button" class="cf-option" role="option" aria-selected="false" data-value="UI/UX" style="--i: 2">
+                    <span>UI/UX</span>
+                    <span class="mark" aria-hidden="true"><svg viewBox="0 0 14 10"><polyline points="1 5 5 9 13 1"/></svg></span>
+                  </button>
+                  <button type="button" class="cf-option" role="option" aria-selected="false" data-value="Animation" style="--i: 3">
+                    <span>Animation</span>
+                    <span class="mark" aria-hidden="true"><svg viewBox="0 0 14 10"><polyline points="1 5 5 9 13 1"/></svg></span>
+                  </button>
+                </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function closeAllDropdowns(except = null) {
+      document.querySelectorAll('.cf-split-wrapper.open').forEach((el) => {
+        if (el !== except) el.classList.remove('open');
+      });
+    }
+
+    document.addEventListener('click', () => closeAllDropdowns());
+
+    // Deploy Split Button
+    const wrap1 = document.getElementById('cfWrapperPrimary');
+    const arrow1 = document.getElementById('cfArrowBtn');
+    const deployBtn = document.getElementById('cfDeployBtn');
+    const menu1 = document.getElementById('cfMenuPrimary');
+
+    arrow1.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !wrap1.classList.contains('open');
+      closeAllDropdowns(wrap1);
+      wrap1.classList.toggle('open', willOpen);
+    });
+
+    menu1.querySelectorAll('button').forEach((item) => {
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        deployBtn.textContent = item.dataset.label;
+        wrap1.classList.remove('open');
+      });
+    });
+
+    deployBtn.addEventListener('click', () => {
+      if (deployBtn.disabled) return;
+      const prev = deployBtn.textContent;
+      deployBtn.textContent = 'Deploying...';
+      deployBtn.disabled = true;
+      setTimeout(() => {
+        deployBtn.textContent = prev;
+        deployBtn.disabled = false;
+      }, 1200);
+    });
+
+    // Export JSON Split Button
+    const wrap2 = document.getElementById('cfWrapperSecondary');
+    const arrow2 = document.getElementById('cfArrowBtn2');
+    const exportBtn = document.getElementById('cfExportBtn');
+    const menu2 = document.getElementById('cfMenuSecondary');
+
+    arrow2.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !wrap2.classList.contains('open');
+      closeAllDropdowns(wrap2);
+      wrap2.classList.toggle('open', willOpen);
+    });
+
+    menu2.querySelectorAll('button').forEach((item) => {
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        wrap2.classList.remove('open');
+        if (item.dataset.action === 'copy') {
+          const prev = exportBtn.textContent;
+          exportBtn.textContent = 'Copied!';
+          setTimeout(() => (exportBtn.textContent = prev), 1200);
+        } else {
+          exportBtn.textContent = item.dataset.label;
+        }
+      });
+    });
+
+    // Refresh Icon Button
+    const refreshBtn = document.getElementById('cfRefreshBtn');
+    refreshBtn.addEventListener('click', () => {
+      if (refreshBtn.classList.contains('spinning')) return;
+      refreshBtn.classList.add('spinning');
+      setTimeout(() => refreshBtn.classList.remove('spinning'), 900);
+    });
+
+    // Copy Icon Button
+    const copyIconBtn = document.getElementById('cfCopyIconBtn');
+    const copySvg = document.getElementById('copySvg');
+    const copyIconMarkup = '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>';
+    const checkIconMarkup = '<polyline points="20 6 9 17 4 12"/>';
+
+    copyIconBtn.addEventListener('click', () => {
+      copySvg.innerHTML = checkIconMarkup;
+      setTimeout(() => {
+        copySvg.innerHTML = copyIconMarkup;
+      }, 1200);
+    });
+
+    // Toggle Switches
+    document.querySelectorAll('.cf-switch').forEach((sw) => {
+      sw.addEventListener('click', () => {
+        const isActive = sw.classList.toggle('active');
+        sw.setAttribute('aria-checked', String(isActive));
+      });
+    });
+
+    // Search: clear button
+    const searchInput = document.getElementById('cfSearchInput');
+    document.getElementById('cfSearchClear').addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+      searchInput.focus();
+    });
+
+    // Select (single & multiple)
+    const selects = [...document.querySelectorAll('.cf-select')];
+
+    function setSelectOpen(sel, open) {
+      if (open) {
+        const box = sel.getBoundingClientRect();
+        const need = sel.querySelector('.cf-select-menu').offsetHeight + 16;
+        sel.classList.toggle('up', innerHeight - box.bottom < need && box.top > need);
+      }
+      sel.classList.toggle('open', open);
+      sel.querySelector('.cf-select-trigger').setAttribute('aria-expanded', String(open));
+    }
+
+    // Capture phase: also runs when another control stops propagation
+    document.addEventListener('click', (e) => {
+      selects.forEach((sel) => {
+        if (!sel.contains(e.target)) setSelectOpen(sel, false);
+      });
+    }, true);
+
+    selects.forEach((sel) => {
+      const multiple = sel.hasAttribute('data-multiple');
+      const trigger = sel.querySelector('.cf-select-trigger');
+      const valueEl = sel.querySelector('.cf-select-value');
+      const options = [...sel.querySelectorAll('.cf-option')];
+      const isOn = (o) => o.getAttribute('aria-selected') === 'true';
+      const setOn = (o, on) => o.setAttribute('aria-selected', String(on));
+      let shown = null;
+
+      function render() {
+        const values = options.filter(isOn).map((o) => o.dataset.value);
+        const before = trigger.offsetHeight;
+        valueEl.textContent = '';
+        if (!values.length) {
+          const empty = document.createElement('span');
+          empty.className = 'cf-select-empty';
+          empty.textContent = 'Tanlanmagan';
+          valueEl.appendChild(empty);
+        } else if (!multiple) {
+          valueEl.textContent = values[0];
+        } else {
+          values.forEach((v) => {
+            const chip = document.createElement('span');
+            chip.className = 'cf-chip';
+            chip.textContent = v;
+            if (shown && !shown.includes(v)) chip.classList.add('is-new');
+            valueEl.appendChild(chip);
+          });
+        }
+        // Animate the row height when chips wrap to another line
+        const after = trigger.offsetHeight;
+        if (shown && before !== after && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          trigger.animate(
+            [{ height: `${before}px` }, { height: `${after}px` }],
+            { duration: 240, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
+          );
+        }
+        shown = values;
+      }
+
+      trigger.addEventListener('click', () => setSelectOpen(sel, !sel.classList.contains('open')));
+
+      options.forEach((o) => {
+        o.addEventListener('click', () => {
+          if (multiple) {
+            setOn(o, !isOn(o));
+          } else {
+            options.forEach((other) => setOn(other, other === o));
+            setTimeout(() => {
+              setSelectOpen(sel, false);
+              trigger.focus({ preventScroll: true });
+            }, 200);
+          }
+          render();
+        });
+      });
+
+      sel.querySelectorAll('[data-all]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          options.forEach((o) => setOn(o, btn.dataset.all === 'true'));
+          render();
+        });
+      });
+
+      sel.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          setSelectOpen(sel, false);
+          trigger.focus();
+        } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const step = e.key === 'ArrowDown' ? 1 : -1;
+          const at = options.indexOf(document.activeElement);
+          if (!sel.classList.contains('open')) setSelectOpen(sel, true);
+          const next = at < 0 ? Math.max(0, options.findIndex(isOn)) : (at + step + options.length) % options.length;
+          options[next].focus();
+        }
+      });
+      sel.addEventListener('focusout', (e) => {
+        if (e.relatedTarget && !sel.contains(e.relatedTarget)) setSelectOpen(sel, false);
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>

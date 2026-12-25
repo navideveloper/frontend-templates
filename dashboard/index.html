@@ -214,14 +214,14 @@ svg{display:block;flex:none}
 .scrim[hidden]{display:block;opacity:0;visibility:hidden}
 
 /* ---------- Main ---------- */
-.main{margin-left:var(--side);container-type:inline-size;min-height:100vh}
+.main{--kh:112px;--top:254px;--under:28px;margin-left:var(--side);container-type:inline-size;min-height:100vh}
 .in{max-width:1368px;margin-inline:auto;padding-inline:24px}
-.band{--hz:242px;--w:max(100cqw,1040px);position:relative;color:#fff;height:322px;isolation:isolate}
+.band{--hz:242px;--w:max(100cqw,1040px,calc((var(--kh) + 80px)*5));position:relative;color:#fff;height:calc(var(--top) + var(--kh) + var(--under));isolation:isolate}
 .band.short{--hz:190px;height:222px}
 .band.short:not(#x)::after{background:linear-gradient(to bottom,#0048dc 0,rgba(0,72,220,.94) 45%,rgba(0,80,225,.72) 70%,rgba(0,90,230,0) 90%)}
 .meadow{position:absolute;inset:0;z-index:-2;background-size:var(--w) auto;background-repeat:no-repeat;background-position:50% calc(var(--hz) - var(--w)*.383)}
 /* Matn ostida osmon to‘qroq bo‘lib turadi */
-.band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,#0048dc 0,rgba(0,72,220,.94) 38%,rgba(0,80,225,.5) 62%,rgba(0,90,230,0) 82%)}
+.band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,#0048dc 0,rgba(0,72,220,.94) calc(var(--hz)*.5),rgba(0,80,225,.5) calc(var(--hz)*.82),rgba(0,90,230,0) calc(var(--hz)*1.08))}
 .top{display:flex;align-items:center;gap:12px;padding-block:16px;position:relative;z-index:6}
 .find{position:relative;flex:1;min-width:0;max-width:440px}
 .hits{position:absolute;top:calc(100% + 8px);left:0;right:0;min-width:300px;background:#fff;color:var(--ink);border-radius:var(--r-row);box-shadow:var(--sh-card),var(--sh-float);padding:8px;max-height:min(420px,60vh);overflow:auto}
@@ -238,8 +238,10 @@ svg{display:block;flex:none}
 .head p{margin-top:8px;font-size:16px;text-shadow:0 0 12px rgba(0,60,200,.6)}
 
 .page{padding-bottom:56px;position:relative}
-.lift{margin-top:-68px}
-.short~.page .lift{margin-top:-28px}
+/* --kh: 4 ta kartaning haqiqiy balandligi (skript o‘lchaydi), --top: kartalar boshlanadigan joy, --under: ostidagi maysa */
+.lift{margin-top:calc(-1*(var(--kh) + var(--under)))}
+.kpis+.grid{margin-top:calc(var(--under) + 20px)}
+.short~.page .lift{margin-top:20px}
 .card{background:#fff;border-radius:var(--r-card);box-shadow:var(--sh-card)}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .kpi{border-radius:var(--r-row);padding:16px 18px}
@@ -349,9 +351,10 @@ table.t{width:100%;border-collapse:collapse}
 /* ---------- Oynalar ---------- */
 dialog{border:0;padding:0;color:inherit;background:#fff;box-shadow:var(--sh-float)}
 dialog::backdrop{background:rgba(26,30,40,.4)}
-.sheet{margin:0 0 0 auto;width:min(440px,100vw);height:100dvh;max-height:none;max-width:none;border-radius:var(--r-card) 0 0 var(--r-card)}
+/* Kompyuterda oyna o‘rtada, balandligi ichidagiga qarab. Telefonda pastdan chiqadi */
+.sheet{margin:auto;width:min(500px,calc(100vw - 48px));height:fit-content;max-height:min(88dvh,780px);max-width:none;border-radius:22px;overflow:hidden}
 .sheet[open]{display:flex;flex-direction:column}
-.sheet-head{display:flex;align-items:flex-start;gap:12px;padding:20px 12px 16px 24px;border-bottom:1px solid var(--hairline)}
+.sheet-head{display:flex;align-items:center;gap:12px;padding:16px 16px 16px 24px;border-bottom:1px solid var(--hairline)}
 .sheet-head>div{flex:1}.sheet-head h2{font-size:20px;letter-spacing:-.02em}
 .sheet-body{flex:1;overflow:auto;padding:20px 24px}
 .sheet-foot{display:flex;flex-wrap:wrap;gap:8px;padding:16px 24px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--hairline)}
@@ -404,12 +407,12 @@ dialog::backdrop{background:rgba(26,30,40,.4)}
 .nav-key{position:absolute;z-index:-1;inset:0 0 auto 0;height:40px;border-radius:12px;background:linear-gradient(180deg,#f3f7ff 0%,#e8f0fe 100%);border:1px solid #c7d9fc;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(0,50,150,.06)}
 .ready .nav-key{transition:transform var(--t) var(--glide),height var(--t) var(--glide)}
 /* Yon oyna, xabar va qidiruv natijalari */
-.sheet{transform:translateX(102%);transition:transform var(--t) var(--glide),overlay var(--t) allow-discrete,display var(--t) allow-discrete}
-.sheet[open]{transform:none}
+.sheet{opacity:0;transform:translateY(18px) scale(.965);transition:opacity .22s ease,transform var(--t) var(--glide),overlay var(--t) allow-discrete,display var(--t) allow-discrete}
+.sheet[open]{opacity:1;transform:none}
 .sheet:not([open]){pointer-events:none}
 .sheet::backdrop{opacity:0;transition:opacity var(--t) ease,overlay var(--t) allow-discrete,display var(--t) allow-discrete}
 .sheet[open]::backdrop{opacity:1}
-@starting-style{.sheet[open]{transform:translateX(102%)}.sheet[open]::backdrop{opacity:0}}
+@starting-style{.sheet[open]{opacity:0;transform:translateY(18px) scale(.965)}.sheet[open]::backdrop{opacity:0}}
 .toast{transition:opacity .28s ease,translate .36s var(--spring),display .28s allow-discrete}
 .toast[hidden]{opacity:0;translate:0 14px}
 @starting-style{.toast:not([hidden]){opacity:0;translate:0 14px}}
@@ -447,7 +450,8 @@ dialog::backdrop{background:rgba(26,30,40,.4)}
   .top{gap:8px;padding-block:12px}
   .top .new .cf-main-btn{padding:0 11px 0 13px}.top .new .cf-arrow-btn{padding:0 11px 0 8px}.top .new .cf-main-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .hits{left:-54px;right:-92px}
-  .band{height:338px;--hz:270px}.band.short{height:196px;--hz:170px}
+  .main{--kh:214px;--top:270px;--under:20px}
+  .band{--hz:270px}.band.short{height:196px;--hz:170px}
   .head{padding-top:12px}
   .head h1{font-size:32px}.short .head h1{font-size:28px}
   .head p{font-size:14px}
@@ -480,9 +484,9 @@ dialog::backdrop{background:rgba(26,30,40,.4)}
   .pager{padding:12px 16px}
   .couriers{grid-template-columns:1fr}
   .set{padding:0 16px 20px}.set .f{grid-template-columns:1fr}
-  .sheet{transform:translateY(102%);width:100vw;height:auto;max-height:92dvh;margin:auto 0 0;border-radius:var(--r-card) var(--r-card) 0 0}
+  .sheet{opacity:1;transform:translateY(102%);width:100vw;height:fit-content;max-height:92dvh;margin:auto 0 0;border-radius:var(--r-card) var(--r-card) 0 0}
   .sheet[open]{transform:none}
-  @starting-style{.sheet[open]{transform:translateY(102%)}}
+  @starting-style{.sheet[open]{opacity:1;transform:translateY(102%)}}
   .sheet-head{padding-left:16px}.sheet-body{padding:16px}.sheet-foot{padding-inline:16px}
   .cf-btn{min-height:44px}.cf-sm{min-height:40px}.cf-check{width:22px;height:22px}
   /* Pastki menyu: o‘rtada suzib turadigan ixcham oq panel */
@@ -710,6 +714,7 @@ function chart(data){
   const on=c=>{off();c.classList.add('on');const i=+c.dataset.i,d=data[i];tip.innerHTML=`<b class="num">${som(d.v)}</b>${d.full}<br>${d.n} ta buyurtma`;tip.hidden=false;const tw=tip.offsetWidth/2;tip.style.left=Math.min(W-tw,Math.max(tw,L+bw*(i+.5)))+'px';tip.style.top=Math.max(tip.offsetHeight+4,y(d.v))+'px'};
   $$('#plot .col').forEach(c=>{c.onpointerenter=c.onfocus=c.onclick=()=>on(c);c.onpointerleave=c.onblur=off});
 }
+const kpiSize=new ResizeObserver(([e])=>{const h=e.target.offsetHeight;if(h)$('.main').style.setProperty('--kh',h+'px')});
 function bosh(){
   const h=NOW.getHours(),nw=news(),lw=lows();
   head(h<5||h>=17?'Xayrli kech':h<11?'Xayrli tong':'Xayrli kun',nw.length||lw.length?[nw.length&&`${nw.length} ta yangi buyurtma javob kutmoqda`,lw.length&&`${lw.length} ta mahsulot tugayapti`].filter(Boolean).join(', '):'Hamma ish joyida. Kutayotgan buyurtma yo‘q',
@@ -733,6 +738,7 @@ function bosh(){
       <section class="card o4"><div class="card-head"><h2>Toifalar bo‘yicha savdo</h2></div><div class="card-body">${cs.length?`<ul class="hb">${cs.map(([k,v])=>`<li><div><span>${CATS[k][0]}</span><span class="num">${short(v)} so‘m <span class="pc">${Math.round(v/ct*100)}%</span></span></div><div class="cf-progress" aria-hidden="true"><i style="width:${v/ct*100}%"></i></div></li>`).join('')}</ul>`:'<p class="blank">Bu davrda savdo yo‘q.</p>'}</div></section>
     </div>
   </div>`;
+  kpiSize.disconnect();kpiSize.observe($('.kpis'));
   if($('#plot'))chart(data);
 }
 
